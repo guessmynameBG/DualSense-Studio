@@ -2,9 +2,11 @@
 
 An unofficial, free, portable Windows 10/11 x64 utility for the Sony DualSense and DualSense Edge controllers.
 
-![DualSense Studio 5.0 interface preview](DualSense_Studio_v5.0_Appearance.png)
+![DualSense Studio 5.0 — background themes demonstration](DualSense_Studio_v5.0_Themes.gif)
 
-*Interface preview rendered with sample controller data.*
+*Animated interface preview rendered from the actual application with sample controller data. Open Appearance, select a background, and return to Overview.*
+
+[Static controller overview](DualSense_Studio_v5.0_Overview.png) · [Appearance settings](DualSense_Studio_v5.0_Appearance.png)
 
 ## What's new in 5.0
 
