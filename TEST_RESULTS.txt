@@ -1,20 +1,27 @@
-DualSense Studio 4.0 — Windows x64 portable
-Cross-compiled PE32+ Windows GUI EXE. SDL2.dll byte-identical to 3.2
-(SHA-256 ce9bdbe4826117b4fff41f5e682507686db0523da008974a13a348fcc1ac8453).
+DualSense Studio 5.0 — Windows x64 portable
+Cross-compiled PE32+ Windows GUI EXE.
 
 Automated host tests passed:
-- 3-second stick rest measurement, mean/RMS/peak, suggested dead zone,
-  excessive motion, disconnect, interrupted and too-sparse sampling.
-- Button remapping, disabled buttons, duplicate destinations and release,
-  touchpad mapping, invalid destination and neutral on disconnect.
-- Profile save/load, old format migration, invalid format, automation
-  matching, optional manual-profile restoration, unsaved pause, preferences.
-- Prior appearance, battery, trigger packets, virtual SDL controller,
-  independent Lightbar modes/failure/recovery, Xbox mapping/reset tests.
+- Background preference persistence (including UTF-8 path), centered aspect
+  crop, BMP decode and fallback model.
+- Distinct hardware timestamp cadence, duplicate/foreign IDs, stale/gap
+  handling, measured frequency and interval variation.
+- Relative touchpad and clutched gyro movement, release and contact jump
+  suppression, opt-in click, emergency stop and device change.
+- Audio-band RMS/filter separation, silence and bounded motor conversion,
+  max mixing, unavailable loopback worker handling.
+- Guided test observations and user-confirmed results, device change.
+- Prior mic/lamp/route packet flags, tone generation, mic meter, SDL dummy
+  audio, drift diagnostics, profile migration/storage, remapping, automation,
+  controller appearance/color, battery, trigger effects, Lightbar, virtual
+  SDL joystick, Xbox mapping/reset.
+Physical Windows loopback, mouse injection, actual USB/Bluetooth reporting,
+WIC image decoding and file dialog, HKCU startup and hardware functions
+require an on-device Windows acceptance test. Native audio haptics not
+implemented; only ordinary sound-reactive rumble. Sensor Hz is not USB bus
+polling/latency. Background images and microphone/system sound are local.
 
-Windows live acceptance is still required: actual drift readings, profile
-switching between real Windows foreground apps, physical USB/Bluetooth
-reconnect, ViGEmBus remapping/rumble, and Lightbar output.
-
-Rendered all eight pages at 1920x1080; overview, mapping, diagnostics and
-profiles checked at 1280x720. No physical Windows device in this environment.
+Rendered all twelve pages at 1920x1080. Checked Advanced tools, full
+controller test and Purple Aurora appearance/overview at 1280x720.
+SDL2.dll SHA-256 (unchanged from 4.1):
+ce9bdbe4826117b4fff41f5e682507686db0523da008974a13a348fcc1ac8453

@@ -1,4 +1,4 @@
-# DualSense Studio v4.0 - source and verification
+# DualSense Studio v5.0 - source and verification
 Windows x64 portable application. This is an original UI using Dear ImGui/SDL2.
 The optional ViGEmBus transport uses the public ViGEmClient headers from
 https://github.com/nefarius/ViGEmClient at commit b66d02d57e32cc8595369c53418b843e958649b4 (MIT).
@@ -76,3 +76,57 @@ geometry are redrawn at the window-dependent scale, rather than enlarging bitmap
   Win32 mechanism; no hooks, injection or monitoring of game contents.
 - SDL2.dll is byte-identical to 3.2. Windows device and driver transport
   require on-device acceptance testing.
+
+
+## Audio diagnostics in 4.1
+- Explicit SDL named endpoint selection; no default-device fallback.
+  Controller names are filtered and identical duplicate names are excluded.
+  Keep a single controller connected; SDL names cannot verify USB HID identity.
+- One 1.2-second low-level front-channel sine test, bounded level; 2/4-channel
+  output only, other layouts rejected. No music, downloaded audio or extra
+  audio dependencies. A separate experimental physical speaker route request
+  and headphone jack route request use flag-isolated 47-byte HID effects.
+- 15-second capture meter calculates RMS/peak on the capture callback;
+  no raw samples persisted, no monitor/loopback, no upload. Stops on page
+  departure, device loss, timeout or explicit stop.
+- MISC1 physical press counter, independent lamp-only and mic mute requests;
+  optional per-connection toggle (off by default); not a hardware readback.
+- Existing SDL2.dll unchanged; no default system audio changes, no new driver.
+- Protocol references:
+  https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/d5811e6297f3fd9020ac31f51fc317dfdb260cb0/drivers/hid/hid-playstation.c
+  https://wiki.libsdl.org/SDL2/SDL_OpenAudioDevice
+  https://wiki.libsdl.org/SDL2/SDL_GetAudioDeviceSpec
+  https://www.playstation.com/en-gb/support/hardware/pair-dualsense-controller-bluetooth/
+- Windows actual endpoint route, speaker audibility, microphone activity and
+  lamp/mute acceptance are not verified with real hardware.
+
+
+## Version 5.0
+- Relative touchpad mouse, optional atomic touchpad click, L1-clutched
+  gyroscope mouse, adjustable gain, no movement on stale gyro samples,
+  Escape or Create+Options emergency stop, no auto activation.
+  Uses Win32 SendInput; normal SDL controller input is not hidden.
+- Audio-reactive standard rumble. User-started WASAPI shared-mode loopback
+  of default multimedia render endpoint, separate worker with bounded
+  PCM/float conversion and bass/high-band RMS analysis. No mic opened by
+  this feature, no audio archive, all processing local. Motor gain bounded,
+  stale audio becomes silence, mixes with existing XInput feedback by max.
+  Does not create native audio-driven DualSense HD haptics.
+- Delivered gyro report timestamp cadence, not UI frame rate or latency.
+- Guided physical test state tracks exposed buttons, four directions per
+  stick, trigger pull/release, gyro, accelerometer and touch. Output
+  pass/fail is explicitly user-confirmed; report copies only local summary.
+- Opt-in HKCU Run registration for current executable, removable; local
+  single-instance mutex for 5.0. No automatic output mode startup.
+- Support links to the previously published guessmynameBG/DualSense-Studio
+  GitHub project; no automatic upload/post.
+- Background settings persist separately; six gradients or user-selected
+  PNG/JPEG/BMP via Windows Imaging Component; fit/crop, dim slider,
+  fallback to default if unavailable. Image stays on local device.
+- SDL2.dll is identical to 4.1. Windows EXE compiled; test host exercises
+  independent logic, not the physical Windows-specific APIs.
+- Microsoft documentation:
+  https://learn.microsoft.com/windows/win32/coreaudio/loopback-recording
+  https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize
+  https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-mouseinput
+  https://learn.microsoft.com/windows/win32/setupapi/run-and-runonce-registry-keys
