@@ -34,3 +34,8 @@ The controller photograph is by Chris Woodrich, CC BY-SA 4.0; see the included `
 ## Support this project
 
 DualSense Studio is free to download. If you enjoy using it and would like to support future development, you can make a voluntary contribution of any amount via [Revolut](https://revolut.me/teodorbqm8). Thank you for your support!
+
+
+Scan the QR code with your phone to open the payment page:
+
+[![Revolut payment QR code](revolut-qr.png)](https://revolut.me/teodorbqm8)
