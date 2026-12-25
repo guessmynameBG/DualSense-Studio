@@ -29,3 +29,8 @@ The executable is a cross-compiled Windows x64 build. Unit tests and UI previews
 Download the [complete 3.1 source archive](DualSense_Studio_v3.1_Source.zip). See [BUILD.md](BUILD.md) for dependencies, build steps and verification. The battery-enabled SDL library is built from SDL2 source using the included patch script. Third-party notices are included in both ZIP archives under `licenses/` and `assets/FONT_LICENSE.txt`.
 
 The controller photograph is by Chris Woodrich, CC BY-SA 4.0; see the included `licenses/Controller_Photo.txt`. DualSense and Xbox names refer to compatibility only. This independent project is not affiliated with or endorsed by Sony or Microsoft.
+
+
+## Support this project
+
+DualSense Studio is free to download. If you enjoy using it and would like to support future development, you can make a voluntary contribution of any amount via [Revolut](https://revolut.me/teodorbqm8). Thank you for your support!
