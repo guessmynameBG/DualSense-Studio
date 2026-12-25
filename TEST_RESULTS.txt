@@ -1,0 +1,12 @@
+DualSense Studio 3.1 — Lightbar correction
+Windows x64 EXE and SDL library cross-compiled. Standard public SDL2 exports
+retained; private battery and force-LED exports present.
+Automated tests: color changes send LED commands while triggers are disabled;
+animated mode progresses without trigger packets; failed LED output is recorded
+as failure, and a subsequent retry can recover; disabling triggers leaves LED
+management active; reset stops both. Existing battery decode, Xbox mapping,
+profile, axis and SDL virtual controller tests pass.
+Rendered all tabs in Full HD. Actual hardware, Bluetooth initialization,
+game conflicts, forced resends through Windows SDL DLL, and LED color still
+require an on-device test. LED: sent signifies transport acceptance, not
+physical confirmation.
