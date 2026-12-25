@@ -1,12 +1,20 @@
-DualSense Studio 3.1 — Lightbar correction
-Windows x64 EXE and SDL library cross-compiled. Standard public SDL2 exports
-retained; private battery and force-LED exports present.
-Automated tests: color changes send LED commands while triggers are disabled;
-animated mode progresses without trigger packets; failed LED output is recorded
-as failure, and a subsequent retry can recover; disabling triggers leaves LED
-management active; reset stops both. Existing battery decode, Xbox mapping,
-profile, axis and SDL virtual controller tests pass.
-Rendered all tabs in Full HD. Actual hardware, Bluetooth initialization,
-game conflicts, forced resends through Windows SDL DLL, and LED color still
-require an on-device test. LED: sent signifies transport acceptance, not
-physical confirmation.
+DualSense Studio 4.0 — Windows x64 portable
+Cross-compiled PE32+ Windows GUI EXE. SDL2.dll byte-identical to 3.2
+(SHA-256 ce9bdbe4826117b4fff41f5e682507686db0523da008974a13a348fcc1ac8453).
+
+Automated host tests passed:
+- 3-second stick rest measurement, mean/RMS/peak, suggested dead zone,
+  excessive motion, disconnect, interrupted and too-sparse sampling.
+- Button remapping, disabled buttons, duplicate destinations and release,
+  touchpad mapping, invalid destination and neutral on disconnect.
+- Profile save/load, old format migration, invalid format, automation
+  matching, optional manual-profile restoration, unsaved pause, preferences.
+- Prior appearance, battery, trigger packets, virtual SDL controller,
+  independent Lightbar modes/failure/recovery, Xbox mapping/reset tests.
+
+Windows live acceptance is still required: actual drift readings, profile
+switching between real Windows foreground apps, physical USB/Bluetooth
+reconnect, ViGEmBus remapping/rumble, and Lightbar output.
+
+Rendered all eight pages at 1920x1080; overview, mapping, diagnostics and
+profiles checked at 1280x720. No physical Windows device in this environment.

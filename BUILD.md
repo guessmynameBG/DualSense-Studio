@@ -1,4 +1,4 @@
-# DualSense Studio v3.1 - source and verification
+# DualSense Studio v4.0 - source and verification
 Windows x64 portable application. This is an original UI using Dear ImGui/SDL2.
 The optional ViGEmBus transport uses the public ViGEmClient headers from
 https://github.com/nefarius/ViGEmClient at commit b66d02d57e32cc8595369c53418b843e958649b4 (MIT).
@@ -41,3 +41,38 @@ geometry are redrawn at the window-dependent scale, rather than enlarging bitmap
 - Windows acceptance: verify native USB/BT, joy.cpl virtual Xbox, digital and
   analog input, vibration in an XInput game, disable/re-enable, unplug/reconnect,
   existing ViGEm driver or missing-driver error, and safe application exit.
+
+## Appearance update in 3.2
+- Uses SDL_GameControllerGetSerial, vendor and product ID for a stable local
+  per-controller profile when available. Identifiers are normalized and hashed.
+  Missing identity is not treated as an individual persistent device.
+- SDL does not provide a standard shell color property. Presets and custom
+  RGB are user-selected, or initialized from an explicit edition name if present.
+- The controller body preview is independent of the physical LED output.
+  Standard and Edge use different real photographs with digital color masks;
+  finishes and original button colors are approximate.
+- No changes to the previously successful 3.1 SDL2.dll, Lightbar or Xbox code.
+- Added tests for distinct controllers, serial normalization, persistence,
+  explicit names and model defaults, missing serial, custom color and image masks.
+- 1280x720 previews verified for white, red and Edge. Hardware reconnect,
+  exact USB/BT serial identity, and Windows persistence require user testing.
+
+## Changes in 4.0
+- Three-second hands-off stick rest measurement, raw input mean, RMS and peak,
+  suggested shared Xbox radial dead zone. Invalidated if the connected
+  controller changes, sampling is interrupted, too few readings are obtained,
+  or motion exceeds the defined threshold. No hardware recalibration.
+- Remap 15 standard physical buttons plus the touchpad click to 15 Xbox
+  destinations or disabled, preserving physical input and raw UI indicators.
+  Many-to-one mapping combines pressed inputs with logical OR.
+- Version 2 profile format lives separately in profiles_v4.txt. Legacy
+  DSSTUDIO 1 profiles are read with identity mapping. Profile writes stage
+  the old file before replacing it and keep a backup.
+- Foreground exact executable matching with optional restore of the last
+  manual profile; unsaved edits pause switching. Auto mode saved locally
+  (off by default); no automatic driver or effect activation.
+- Darker glass interface and dedicated diagnostics and mapping pages.
+- Windows foreground process functionality uses the existing query-only
+  Win32 mechanism; no hooks, injection or monitoring of game contents.
+- SDL2.dll is byte-identical to 3.2. Windows device and driver transport
+  require on-device acceptance testing.
