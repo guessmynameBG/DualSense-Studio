@@ -1,14 +1,21 @@
-# DualSense Studio 5.0 — Liquid Glass
+# DualSense Studio 5.1 — Liquid Glass
 
 An unofficial, free, portable Windows 10/11 x64 utility for the Sony DualSense and DualSense Edge controllers.
 
-![DualSense Studio 5.0 — background themes demonstration](DualSense_Studio_v5.0_Themes.gif)
+![DualSense Studio — background themes demonstration (v5.0)](DualSense_Studio_v5.0_Themes.gif)
 
 *Animated interface preview rendered from the actual application with sample controller data. Open Appearance, select a background, and return to Overview.*
 
-[Static controller overview](DualSense_Studio_v5.0_Overview.png) · [Appearance settings](DualSense_Studio_v5.0_Appearance.png)
+[New 5.1 controller overview with Disconnect button](DualSense_Studio_v5.1_Preview.png) · [Appearance settings](DualSense_Studio_v5.0_Appearance.png)
 
-## What's new in 5.0
+## What's new in 5.1
+
+- **Disconnect button:** release the selected controller from Studio after confirmation, stop trigger effects, rumble, mouse modes, audio tests and Xbox emulation.
+- **Bluetooth disconnect:** for a positively identified Sony controller and exact verified Bluetooth address, request a targeted Windows link disconnect without removing pairing or switching off the Bluetooth adapter. Windows link state is checked where possible; this does not guarantee physical controller power-off.
+- **USB:** releases Studio's access only; the USB cable still supplies power. Reconnect using the PS button and **Find controller**. Automatic scanning pauses after a deliberate disconnect.
+- Windows x64 cross-compilation, regression tests and preview rendering passed. Actual Bluetooth disconnect and physical USB behavior still require Windows hardware testing.
+
+## Features introduced in 5.0
 
 - **Appearance:** six built-in themes and custom PNG/JPG/BMP backgrounds, with adjustable dimming.
 - **Touchpad and gyro mouse:** optional Windows cursor control, gyro activation while L1 is held, and an emergency stop; off by default.
@@ -26,13 +33,13 @@ An unofficial, free, portable Windows 10/11 x64 utility for the Sony DualSense a
 
 ## Download and run
 
-Download [DualSense Studio 5.0 for Windows x64](DualSense_Studio_v5.0_Windows.zip), extract the entire archive into a new folder, then launch `DualSenseStudio.exe`. Keep `SDL2.dll`, `assets`, and `licenses` beside the executable. No driver is required for native mode. Xbox emulation requires ViGEmBus, which is not bundled or installed automatically.
+Download [DualSense Studio 5.1 for Windows x64](DualSense_Studio_v5.1_Windows.zip), extract the entire archive into a new folder, then launch `DualSenseStudio.exe`. Keep `SDL2.dll`, `assets`, and `licenses` beside the executable. No driver is required for native mode. Xbox emulation requires ViGEmBus, which is not bundled or installed automatically.
 
-Automated host tests passed, including background persistence, mouse modes, audio band separation, sensor reporting and controller testing. Physical Windows testing of WASAPI, mouse input, USB/Bluetooth reporting, image selection and startup is still needed. Keep your previous working version as a fallback. See [test results](TEST_RESULTS.txt) and the [Bulgarian guide](README_BG.txt).
+Automated host tests passed, including address validation, conservative transport detection, manual reconnection, background persistence, mouse modes, audio band separation, sensor reporting and controller testing. Physical Windows testing of Bluetooth disconnect, WASAPI, mouse input, USB/Bluetooth reporting, image selection and startup is still needed. Keep your previous working version as a fallback. See [test results](TEST_RESULTS.txt) and the [Bulgarian guide](README_BG.txt).
 
 ## Build from source
 
-Download the [complete 5.0 source archive](DualSense_Studio_v5.0_Source.zip). See [BUILD.md](BUILD.md) for dependencies, build steps and verification. Third-party notices are included in both ZIP archives under `licenses/` and `assets/FONT_LICENSE.txt`.
+Download the [complete 5.1 source archive](DualSense_Studio_v5.1_Source.zip). See [BUILD.md](BUILD.md) for dependencies, build steps and verification. Third-party notices are included in both ZIP archives under `licenses/` and `assets/FONT_LICENSE.txt`.
 
 The DualSense photograph is by Chris Woodrich, CC BY-SA 4.0. The Edge photograph is by Sonson2, CC0 1.0; see the included `licenses/Controller_Photo.txt`. DualSense and Xbox names refer to compatibility only. This independent project is not affiliated with or endorsed by Sony or Microsoft.
 

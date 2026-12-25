@@ -25,3 +25,13 @@ Rendered all twelve pages at 1920x1080. Checked Advanced tools, full
 controller test and Purple Aurora appearance/overview at 1280x720.
 SDL2.dll SHA-256 (unchanged from 4.1):
 ce9bdbe4826117b4fff41f5e682507686db0523da008974a13a348fcc1ac8453
+
+5.1 verification:
+PASS: strict 48-bit Bluetooth serial parsing; reject null, mixed separators,
+zero, broadcast, malformed and oversized identifiers.
+PASS: Sony PS5 HIDAPI transport checks reject USB, unknown and non-Sony.
+PASS: simulated controller release pauses automatic scan; explicit Find resumes it.
+PASS: old regression suite, Windows x64 cross-compile and all 12 Linux preview pages.
+PASS: SDL2.dll SHA256 unchanged from v5.0: ce9bdbe4826117b4fff41f5e682507686db0523da008974a13a348fcc1ac8453.
+NOT RUN: Windows IOCTL / radio query on physical DualSense or DualSense Edge,
+true controller power-off, USB behavior or real Xbox/trigger cleanup during disconnect.

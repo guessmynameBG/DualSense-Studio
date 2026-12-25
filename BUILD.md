@@ -130,3 +130,17 @@ geometry are redrawn at the window-dependent scale, rather than enlarging bitmap
   https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize
   https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-mouseinput
   https://learn.microsoft.com/windows/win32/setupapi/run-and-runonce-registry-keys
+
+## Version 5.1 — controller disconnect
+- Added a deliberate confirmation before releasing the selected controller.
+- Stops extras, virtual Xbox bridge, trigger effects and rumble before releasing SDL handle.
+- Positive Sony PS5 HIDAPI Bluetooth evidence is required (SDL2 power range, not USB/unknown),
+  with a strict exact 48-bit Bluetooth serial. The Windows worker queries that exact
+  connected address on local radios before issuing the Microsoft disconnect IOCTL.
+  It never reverses or guesses addresses, changes radio state, disables a device or removes pairing.
+- Confirms Windows link state after request when possible; not physical power state.
+  USB or uncertain transport releases only Studio access. Auto-scan pauses until Find controller.
+- Windows-specific Bluetooth calls require hardware acceptance testing.
+- References: https://learn.microsoft.com/windows-hardware/drivers/ddi/bthioctl/ni-bthioctl-ioctl_bth_disconnect_device
+  https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothgetdeviceinfo
+  https://github.com/libsdl-org/SDL/blob/release-2.32.10/src/joystick/hidapi/SDL_hidapi_ps5.c
