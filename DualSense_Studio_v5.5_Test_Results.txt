@@ -1,0 +1,14 @@
+DualSense Studio 5.5 Standard — verification 2026-12-28
+Windows x64 cross-build successful; supplied patched SDL2.dll retained.
+Disconnect identity validation, conservative transport detection, manual resume, background preferences and crop, sensor cadence, relative pointer, audio-band analysis, motor mixing, full-test checklist, audio packets, tone channels, mic meter, mute press tracking, SDL dummy audio, stick diagnostics, profile migration and persistence, remapping, automation, appearance, shell masks, independent Lightbar, battery decode, protocol packets, bounds, virtual device input/output, Xbox mapping and reset passed.
+Guided App integration: SDL virtual low/high pulses, mixer isolation, stop/finish, rejection and manual confirmation passed.
+portable/DualSenseStudio.exe: PE32+ executable for MS Windows 6.00 (GUI), x86-64, 15 sections
+The 12 host-rendered pages completed. The guided test was visually inspected at 1600x900 and 1100x700, explicitly without a physical controller. Tests validate observed/skip/retry states, virtual SDL commands and error handling; real USB/Bluetooth effects require Windows hardware validation.
+
+5.5 International localization verification
+- Windows x64 cross-build successful, portable SDL2 patched exports retained.
+- Original automated suite passed, including SDL virtual controller low/high-channel guided checks, stop/reset, command rejection and manual confirmation; SDL dummy audio and profile persistence.
+- Localization catalog: 720 keys / 5 translation columns plus English fallback. Format tokens validated by generate_locale.py.
+- New localization test passed in all six languages: locale selection persistence, fallback to English for invalid preference, stable widget IDs, localized HTML report language/result, unmodified stable metadata.
+- Actual app host rendered every English page and 24 minimum-size (1100x700) localized overview/appearance/test landing/wizard combinations. Reviewed screenshots of the guided test in all six languages. Cyrillic and accented glyphs rendered.
+- Translation coverage targets application controls, statuses and report HTML. English support clipboard text, user profile and operating-system device names, some theme brand names and original Windows/driver errors are preserved. No claim is made of professional/native translation review or real Windows controller testing.

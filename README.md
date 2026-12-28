@@ -1,18 +1,41 @@
-# DualSense Studio 5.2 Standard — Liquid Glass
+# DualSense Studio 5.5 Standard — Guided controller test
 
 An unofficial, free, portable Windows 10/11 x64 utility for Sony DualSense and DualSense Edge controllers.
 
-[**Download DualSense Studio 5.2 Standard for Windows x64**](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.2/DualSense_Studio_v5.2_Windows.zip) · [Release notes and assets](https://github.com/guessmynameBG/DualSense-Studio/releases/tag/v5.2)
+[**Download DualSense Studio 5.5 Standard for Windows x64**](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.5/DualSense_Studio_v5.5_Windows.zip) · [Release notes and assets](https://github.com/guessmynameBG/DualSense-Studio/releases/tag/v5.5)
 
-![DualSense Studio 5.2 Standard grouped navigation preview](DualSense_Studio_v5.2_Preview.png)
+![DualSense Studio 5.5 Standard in six languages](DualSense_Studio_v5.5_Languages.png)
 
-*Interface preview rendered without a connected controller.*
+*Actual interface previews rendered without a connected controller.*
 
-## What's new since 5.1
+## Language support
 
-- **Grouped sidebar.** Open Controller, Gaming, Diagnostics or Settings to see related tools. Overview stays visible. Select the DualSense heading to switch to icons. Studio remembers the open group and compact mode.
-- **Test reports.** Open Diagnostics → Full controller test, finish the checks, then select Test reports. Save an HTML report, reopen the history or compare results for the same controller label and model. Use your browser to print or save a PDF. Reports stay on your PC.
-- **Classic interface.** The 2D DualSense and DualSense Edge previews, six backgrounds, custom images, Disconnect, game profiles, adaptive triggers and vibration controls are retained.
+English, Français, Deutsch, Русский, Italiano and Español. Choose **Settings → Appearance → Language**. The language is remembered. The guided test and HTML reports use the selected language. Driver errors and device names may remain in their original wording; the technical clipboard support report uses English.
+
+## What's new in 5.5
+
+- Start the full guided test or jump directly to vibration or adaptive triggers from the welcome screen.
+- Follow one large instruction at a time with a 13-step checklist, progress, and explicit Back, Next, Skip, Retry and Finish early controls.
+- Input activity is marked when observed; every button, stick direction and L2/R2 movement has a clear visual status. Missing inputs are not automatically diagnosed as faulty.
+- Output checks use a large Run button and a countdown. Mark YES – WORKED only when you actually feel, hear or see the output; NO – DID NOT WORK records a user-observed failure. Driver errors remain separate.
+- Final summary separates passed, failed, command errors, skipped, unavailable and unchecked. Copy results or save an HTML report. Reports preserve the model recorded during the test, even after disconnection. Bluetooth compatibility vibration remains available as a secondary check, not as evidence of individual motor results.
+
+
+## Bluetooth improvements from 5.4
+
+- **Quick tests:** select Vibration & trigger tests, then choose Vibration check or Trigger check from the guided-test welcome screen. The Overview vibration button tests both channels. Output controls are bounded and STOP cancels an active test.
+- **Bluetooth diagnostics:** show selected input driver, transport when reported, recent full reports, and SDL rumble capability. Prefer the verified Sony HIDAPI device over duplicate Windows input paths; enable PS5 extended reports before initialization.
+- **Compatibility vibration:** explicit legacy vibration test using the same Sony HIDAPI connection for a bounded two-second pulse. Try this only if the normal test is not felt. This is a diagnostic alternative, not a guarantee of physical output.
+- If neither test works, use Copy test results, including the driver status and error, and compare with USB. Changing enhanced Bluetooth reports can affect non-SDL DirectInput apps until the controller is power-cycled.
+
+## Test improvements from 5.3
+
+- **Direct vibration tests:** independent low- and high-frequency commands at 75% for 2 seconds, independent of profile gain. The guided test pauses game/audio-reactive rumble so it cannot override the diagnostic pulse. Stop output or leave the test to stop it. A command accepted by SDL is not proof of actual vibration.
+- **Clear guided results:** instructions for every button, each stick direction, trigger pull/release, touchpad, gyro and accelerometer. Observed input is green; missing observations are incomplete, not automatic hardware faults.
+- **Physical outputs:** direct vibration, adaptive trigger resistance, lightbar and mute lamp checks. The speaker and microphone checks guide users to USB audio controls and back. Explicit Pass (observed), Fail (not observed), Skipped, Not checked and Command rejected statuses. Only report a physical pass if you actually felt, heard or saw it.
+- **Local reports:** include each output's result and command feedback. The report header now identifies Standard. Existing history and settings remain in their previous folders.
+- Grouped navigation, 2D controller previews, backgrounds, Disconnect and prior features remain available.
+
 
 ## System requirements
 
@@ -30,17 +53,23 @@ No additional driver is required for native controller mode. Studio does not bun
 
 ## Download and run
 
-1. Download the [Windows ZIP](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.2/DualSense_Studio_v5.2_Windows.zip).
+1. Download the [Windows ZIP](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.5/DualSense_Studio_v5.5_Windows.zip).
 2. Close earlier versions and extract the entire ZIP into a new folder.
 3. Launch `DualSenseStudio.exe`. Keep `SDL2.dll`, `assets` and `licenses` beside the executable.
 
-Existing profiles are shared with 5.1. Back up the DualSense Studio folder under `%APPDATA%/Teodor` before testing. Keep your previous working version as a fallback.
+Existing profiles are shared with 5.1 and 5.2. Back up the DualSense Studio folder under `%APPDATA%/Teodor` before testing. Keep your previous working version as a fallback.
 
-This is an unsigned Windows build. Automated checks and preview rendering use a Linux test host. Physical USB and Bluetooth behavior still needs verification on Windows.
+This is an unsigned Windows build. Automated checks and preview rendering use a Linux test host. Physical USB and Bluetooth behavior still needs verification on Windows. [Test results](DualSense_Studio_v5.5_Test_Results.txt).
 
 ## Build from source
 
-Download the [5.2 Standard source archive](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.2/DualSense_Studio_v5.2_Source.zip). See the included BUILD.md for dependencies, build steps and verification. Third-party notices are included in both ZIP archives under `licenses/` and `assets/FONT_LICENSE.txt`.
+Download the [5.5 Standard source archive](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.5/DualSense_Studio_v5.5_Source.zip). See the included BUILD.md for dependencies, build steps and verification. Third-party notices are included in both ZIP archives under `licenses/` and `assets/FONT_LICENSE.txt`.
+
+## Features introduced in 5.2
+
+- Grouped Controller, Gaming, Diagnostics and Settings sidebar, with remembered compact mode.
+- Save and compare local HTML test reports and print or save PDF in your browser.
+- Classic 2D DualSense and DualSense Edge views, six themes and custom images.
 
 ## Features introduced in 5.1
 
