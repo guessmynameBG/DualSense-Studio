@@ -1,19 +1,53 @@
-# DualSense Studio 5.1 — Liquid Glass
+# DualSense Studio 5.2 Standard — Liquid Glass
 
-An unofficial, free, portable Windows 10/11 x64 utility for the Sony DualSense and DualSense Edge controllers.
+An unofficial, free, portable Windows 10/11 x64 utility for Sony DualSense and DualSense Edge controllers.
 
-![DualSense Studio — background themes demonstration (v5.0)](DualSense_Studio_v5.0_Themes.gif)
+[**Download DualSense Studio 5.2 Standard for Windows x64**](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.2/DualSense_Studio_v5.2_Windows.zip) · [Release notes and assets](https://github.com/guessmynameBG/DualSense-Studio/releases/tag/v5.2)
 
-*Animated interface preview rendered from the actual application with sample controller data. Open Appearance, select a background, and return to Overview.*
+![DualSense Studio 5.2 Standard grouped navigation preview](DualSense_Studio_v5.2_Preview.png)
 
-[New 5.1 controller overview with Disconnect button](DualSense_Studio_v5.1_Preview.png) · [Appearance settings](DualSense_Studio_v5.0_Appearance.png)
+*Interface preview rendered without a connected controller.*
 
-## What's new in 5.1
+## What's new since 5.1
+
+- **Grouped sidebar.** Open Controller, Gaming, Diagnostics or Settings to see related tools. Overview stays visible. Select the DualSense heading to switch to icons. Studio remembers the open group and compact mode.
+- **Test reports.** Open Diagnostics → Full controller test, finish the checks, then select Test reports. Save an HTML report, reopen the history or compare results for the same controller label and model. Use your browser to print or save a PDF. Reports stay on your PC.
+- **Classic interface.** The 2D DualSense and DualSense Edge previews, six backgrounds, custom images, Disconnect, game profiles, adaptive triggers and vibration controls are retained.
+
+## System requirements
+
+| Component | Requirement |
+| --- | --- |
+| Operating system | Windows 10 or Windows 11, 64-bit x64 |
+| Processor | Intel or AMD processor compatible with Windows x64 |
+| Display | Minimum app window 1100 × 700. Recommended desktop resolution 1440 × 900 or higher |
+| Storage | About 12 MiB extracted. Allow 25 MiB for the ZIP and extraction, plus space for saved reports |
+| Graphics | Integrated graphics are sufficient for the 2D interface. A software rendering fallback is included |
+| Controller | Sony DualSense or DualSense Edge via a USB data cable or Bluetooth. The interface opens without a controller |
+| Optional features | USB audio connection for speaker and microphone tests. Existing ViGEmBus installation for Xbox 360 emulation only. A browser opens saved HTML reports |
+
+No additional driver is required for native controller mode. Studio does not bundle or install ViGEmBus. No separate minimum RAM or CPU speed has been measured.
+
+## Download and run
+
+1. Download the [Windows ZIP](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.2/DualSense_Studio_v5.2_Windows.zip).
+2. Close earlier versions and extract the entire ZIP into a new folder.
+3. Launch `DualSenseStudio.exe`. Keep `SDL2.dll`, `assets` and `licenses` beside the executable.
+
+Existing profiles are shared with 5.1. Back up the DualSense Studio folder under `%APPDATA%/Teodor` before testing. Keep your previous working version as a fallback.
+
+This is an unsigned Windows build. Automated checks and preview rendering use a Linux test host. Physical USB and Bluetooth behavior still needs verification on Windows.
+
+## Build from source
+
+Download the [5.2 Standard source archive](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.2/DualSense_Studio_v5.2_Source.zip). See the included BUILD.md for dependencies, build steps and verification. Third-party notices are included in both ZIP archives under `licenses/` and `assets/FONT_LICENSE.txt`.
+
+## Features introduced in 5.1
 
 - **Disconnect button:** release the selected controller from Studio after confirmation, stop trigger effects, rumble, mouse modes, audio tests and Xbox emulation.
 - **Bluetooth disconnect:** for a positively identified Sony controller and exact verified Bluetooth address, request a targeted Windows link disconnect without removing pairing or switching off the Bluetooth adapter. Windows link state is checked where possible; this does not guarantee physical controller power-off.
 - **USB:** releases Studio's access only; the USB cable still supplies power. Reconnect using the PS button and **Find controller**. Automatic scanning pauses after a deliberate disconnect.
-- Windows x64 cross-compilation, regression tests and preview rendering passed. Actual Bluetooth disconnect and physical USB behavior still require Windows hardware testing.
+- For v5.1, Windows x64 cross-compilation, regression tests and preview rendering passed. Actual Bluetooth disconnect and physical USB behavior still require Windows hardware testing.
 
 ## Features introduced in 5.0
 
@@ -31,15 +65,11 @@ An unofficial, free, portable Windows 10/11 x64 utility for the Sony DualSense a
 - Selectable controller case colors (visual approximations), saved per controller when a usable identifier is available, and DualSense Edge preview.
 - Optional Xbox 360/XInput emulation using an existing ViGEmBus installation.
 
-## Download and run
+![DualSense Studio — background themes demonstration (v5.0)](DualSense_Studio_v5.0_Themes.gif)
 
-Download [DualSense Studio 5.1 for Windows x64](DualSense_Studio_v5.1_Windows.zip), extract the entire archive into a new folder, then launch `DualSenseStudio.exe`. Keep `SDL2.dll`, `assets`, and `licenses` beside the executable. No driver is required for native mode. Xbox emulation requires ViGEmBus, which is not bundled or installed automatically.
+*Animated v5.0 interface preview with sample controller data.*
 
-Automated host tests passed, including address validation, conservative transport detection, manual reconnection, background persistence, mouse modes, audio band separation, sensor reporting and controller testing. Physical Windows testing of Bluetooth disconnect, WASAPI, mouse input, USB/Bluetooth reporting, image selection and startup is still needed. Keep your previous working version as a fallback. See [test results](TEST_RESULTS.txt) and the [Bulgarian guide](README_BG.txt).
-
-## Build from source
-
-Download the [complete 5.1 source archive](DualSense_Studio_v5.1_Source.zip). See [BUILD.md](BUILD.md) for dependencies, build steps and verification. Third-party notices are included in both ZIP archives under `licenses/` and `assets/FONT_LICENSE.txt`.
+[5.1 controller overview](DualSense_Studio_v5.1_Preview.png) · [Appearance settings](DualSense_Studio_v5.0_Appearance.png) · [Older releases](https://github.com/guessmynameBG/DualSense-Studio/releases)
 
 The DualSense photograph is by Chris Woodrich, CC BY-SA 4.0. The Edge photograph is by Sonson2, CC0 1.0; see the included `licenses/Controller_Photo.txt`. DualSense and Xbox names refer to compatibility only. This independent project is not affiliated with or endorsed by Sony or Microsoft.
 
