@@ -4,11 +4,21 @@ An unofficial, free, portable Windows 10/11 x64 utility for Sony DualSense and D
 
 [**Download DualSense Studio 5.5 Standard for Windows x64**](https://github.com/guessmynameBG/DualSense-Studio/releases/download/v5.5/DualSense_Studio_v5.5_Windows.zip) · [Release notes and assets](https://github.com/guessmynameBG/DualSense-Studio/releases/tag/v5.5)
 
-![DualSense Studio 5.5 Standard in six languages](DualSense_Studio_v5.5_Languages.png)
+![DualSense Studio 5.5 Standard — themes, controller overview and guided tests](DualSense_Studio_v5.5_Demo.gif)
 
-*Actual interface previews rendered without a connected controller.*
+*Animated preview of the actual 5.5 Standard interface: six background themes, DualSense / Edge previews, and guided vibration and trigger checks. No physical controller is connected; no hardware results are simulated.*
+
+## Screenshots — 5.5 Standard
+
+![DualSense Studio 5.5 Standard — controller overview](DualSense_Studio_v5.5_Overview.png)
+
+![DualSense Studio 5.5 Standard — step-by-step vibration test](DualSense_Studio_v5.5_Vibration_Test.png)
+
+[Appearance and language settings](DualSense_Studio_v5.5_Appearance.png) · [Guided test welcome](DualSense_Studio_v5.5_Guided_Test.png) · [Adaptive trigger check](DualSense_Studio_v5.5_Adaptive_Triggers.png) · [DualSense Edge overview](DualSense_Studio_v5.5_Edge.png) · [Stick diagnostics](DualSense_Studio_v5.5_Stick_Diagnostics.png)
 
 ## Language support
+
+![DualSense Studio 5.5 Standard in six languages](DualSense_Studio_v5.5_Languages.png)
 
 English, Français, Deutsch, Русский, Italiano and Español. Choose **Settings → Appearance → Language**. The language is remembered. The guided test and HTML reports use the selected language. Driver errors and device names may remain in their original wording; the technical clipboard support report uses English.
 
@@ -94,11 +104,7 @@ Download the [5.5 Standard source archive](https://github.com/guessmynameBG/Dual
 - Selectable controller case colors (visual approximations), saved per controller when a usable identifier is available, and DualSense Edge preview.
 - Optional Xbox 360/XInput emulation using an existing ViGEmBus installation.
 
-![DualSense Studio — background themes demonstration (v5.0)](DualSense_Studio_v5.0_Themes.gif)
-
-*Animated v5.0 interface preview with sample controller data.*
-
-[5.1 controller overview](DualSense_Studio_v5.1_Preview.png) · [Appearance settings](DualSense_Studio_v5.0_Appearance.png) · [Older releases](https://github.com/guessmynameBG/DualSense-Studio/releases)
+[Older releases and their original screenshots](https://github.com/guessmynameBG/DualSense-Studio/releases)
 
 The DualSense photograph is by Chris Woodrich, CC BY-SA 4.0. The Edge photograph is by Sonson2, CC0 1.0; see the included `licenses/Controller_Photo.txt`. DualSense and Xbox names refer to compatibility only. This independent project is not affiliated with or endorsed by Sony or Microsoft.
 
